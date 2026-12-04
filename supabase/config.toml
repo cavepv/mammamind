@@ -1,0 +1,2 @@
+[functions.giftbox-status]
+verify_jwt = false

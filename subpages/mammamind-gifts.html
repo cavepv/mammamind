@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+            http-equiv="Content-Security-Policy"
+            content="
+                default-src 'self';
+                img-src 'self' https: data:;
+                style-src 'self' 'unsafe-inline';
+                script-src 'self';
+                connect-src 'self' https://mkpqkcrvtlwobbevwcrg.supabase.co;
+                frame-src 'self';
+                base-uri 'self';
+                object-src 'none';"
+    >
+    <title>MammaMind Present & Presentkort | MammaMind</title>
+    <meta name="description" content="Ge närhet, återhämtning och tid för sig själv med en MammaMind-present eller ett presentkort.">
+    <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/general.css">
+    <link rel="stylesheet" href="/styles/hero.css">
+    <link rel="stylesheet" href="/styles/buttons.css">
+    <link rel="stylesheet" href="/styles/forms.css">
+    <link rel="stylesheet" href="/styles/logo.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/content-pages.css">
+    <script src="/assets/js/includes.js" defer></script>
+    <script src="/assets/js/giftbox-status.js" defer></script>
+</head>
+
+<body>
+
+<div data-include="header"></div>
+
+<main>
+    <section class="bg-cream">
+        <div class="container narrow center">
+            <h1>Present & presentkort</h1>
+            <p class="tagline">En liten stund att landa</p>
+            <p class="lead">Ge någon en mjuk påminnelse om att återhämtning får ta plats – i vardagen, under graviditeten eller i mammalivet.</p>
+        </div>
+    </section>
+
+    <section class="bg-soft-section">
+        <div class="container">
+            <div class="gift-grid">
+                <article class="card gift-card">
+                    <h2>MammaMind-presentkorg</h2>
+                    <p id="giftbox-price" class="gift-price">Pris visas i kassan</p>
+                    <p>En omtänksam presentkorg fylld med små saker för återhämtning och välmående.</p>
+                    <p><strong>Leveransuppgifter fylls i i kassan.</strong></p>
+                    <a id="giftbox-buy" class="button primary" role="link" tabindex="0" aria-disabled="true" aria-describedby="giftbox-status">Kontrollerar tillgänglighet…</a>
+                    <p id="giftbox-status" role="status" aria-live="polite">Kontrollerar tillgänglighet…</p>
+                    <noscript><p>Aktivera JavaScript för att kontrollera tillgänglighet och köpa en presentkorg.</p></noscript>
+                </article>
+
+                <article class="card gift-card">
+                    <h2>MammaMind-presentkort</h2>
+                    <img class="gift-card-image" src="/assets/images/mammamind-giftcard.jpg" alt="MammaMind Flow-presentkort med guldfärgat band" width="640" height="701">
+                    <p id="giftcard-price" class="gift-price">Pris visas i kassan</p>
+                    <p>Ge mottagaren möjlighet att välja hur och när presentkortet ska användas hos MammaMind.</p>
+                    <a id="giftcard-buy" class="button primary" role="link" tabindex="0" aria-disabled="true" aria-describedby="giftcard-status">Kontrollerar tillgänglighet…</a>
+                    <p id="giftcard-status" role="status" aria-live="polite">Kontrollerar tillgänglighet…</p>
+                    <noscript><p>Aktivera JavaScript för att kontrollera tillgänglighet och köpa ett presentkort.</p></noscript>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div data-include="footer"></div>
+
+</body>
+</html>
