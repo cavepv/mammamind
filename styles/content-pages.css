@@ -280,6 +280,26 @@ section:has(> .after-hours-event) {
   margin: 0 auto var(--space-sm);
 }
 
+@media (min-width: 768px) {
+  .gift-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gift-card-content {
+    min-height: var(--gift-content-height, 0px);
+  }
+
+  .gift-card h2 {
+    min-height: 2.6em;
+  }
+
+  .gift-card-image {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
 .gift-card .gift-price {
   font: 400 1.25rem Georgia, "Times New Roman", serif;
   color: var(--accent-text);
