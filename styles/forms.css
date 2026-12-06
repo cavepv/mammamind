@@ -29,6 +29,7 @@
 
 /* Inputs */
 .form-field input,
+.form-field select,
 .form-field textarea {
   font-family: inherit;
   font-size: 1rem;
@@ -40,17 +41,53 @@
   background-color: var(--bg-main);
 }
 
+.form-field select {
+  appearance: none;
+  color: var(--text-main);
+  cursor: pointer;
+  padding-right: 2.75rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent-text) 50%),
+    linear-gradient(135deg, var(--accent-text) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) center, calc(100% - 0.9375rem) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.form-field select option {
+  color: var(--text-main);
+  background: var(--bg-main);
+}
+
 /* Focus state */
 .form-field input:focus,
+.form-field select:focus,
 .form-field textarea:focus {
   outline: none;
   border-color: var(--primary);
+}
+
+.form-field select:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .form-field select {
+    appearance: auto;
+    background-image: none;
+  }
 }
 
 /* Button spacing – mobile */
 .form .button {
   align-self: center;
   margin-top: var(--space-sm);
+}
+
+#withdrawal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .form-consent {

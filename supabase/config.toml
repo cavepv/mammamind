@@ -1,2 +1,5 @@
 [functions.giftbox-status]
 verify_jwt = false
+
+[functions.withdrawal]
+verify_jwt = false

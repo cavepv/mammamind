@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ångra köp | MammaMind</title>
+    <meta name="description" content="Kontakta MammaMind för att ångra ett köp." />
+    <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        img-src 'self' https:;
+        style-src 'self' 'unsafe-inline';
+        script-src 'self' https://challenges.cloudflare.com;
+        connect-src 'self' https://mkpqkcrvtlwobbevwcrg.supabase.co https://challenges.cloudflare.com;
+        frame-src https://challenges.cloudflare.com;
+        form-action 'self';
+        base-uri 'self';
+        object-src 'none';" />
+    <link rel="stylesheet" href="/styles/general.css" />
+    <link rel="stylesheet" href="/styles/hero.css" />
+    <link rel="stylesheet" href="/styles/buttons.css" />
+    <link rel="stylesheet" href="/styles/forms.css" />
+    <link rel="stylesheet" href="/styles/logo.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <link rel="stylesheet" href="/styles/content-pages.css" />
+    <script src="/assets/js/includes.js" defer></script>
+    <script src="/assets/js/withdrawal.js" defer></script>
+</head>
+<body>
+<div data-include="header"></div>
+<main>
+    <section class="bg-cream">
+        <div class="container narrow center">
+            <h1>Ångra köp</h1>
+            <p class="lead">Vill du ångra ett köp? Fyll i formuläret så att vi kan hitta ditt köp och återkomma till dig.</p>
+        </div>
+    </section>
+    <section class="bg-soft-section">
+        <div class="container narrow">
+            <p>Du kan också kontakta oss via <a href="mailto:info@mammamind.se">info@mammamind.se</a>. Läs mer om ångerrätt i våra <a href="/subpages/kopvillkor.html">köpvillkor</a>.</p>
+            <p id="withdrawal-status" role="status" aria-live="polite">Formuläret är inte tillgängligt just nu. Kontakta oss via e-post.</p>
+            <form id="withdrawal-form" class="form" data-sitekey="">
+                <div class="form-field">
+                    <label for="withdrawal-product">Vad gäller köpet?</label>
+                    <select id="withdrawal-product" name="product" required>
+                        <option value="">Välj produkt</option>
+                        <option value="Presentbox">Presentbox</option>
+                        <option value="Presentkort">Presentkort</option>
+                        <option value="Annat">Annat</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="withdrawal-name">Namn</label>
+                    <input id="withdrawal-name" name="name" autocomplete="name" maxlength="160" required />
+                </div>
+                <div class="form-field">
+                    <label for="withdrawal-email">E-post</label>
+                    <input id="withdrawal-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+                </div>
+                <div class="form-field">
+                    <label for="withdrawal-order">Ordernummer (om du har det)</label>
+                    <input id="withdrawal-order" name="order" maxlength="120" />
+                </div>
+                <div class="form-field">
+                    <label for="withdrawal-message">Meddelande (valfritt)</label>
+                    <textarea id="withdrawal-message" name="message" rows="4" maxlength="2000"></textarea>
+                </div>
+                <div hidden>
+                    <label for="withdrawal-website">Webbplats</label>
+                    <input id="withdrawal-website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+                <p>Vi använder uppgifterna för att hantera din begäran. Läs mer i vår <a href="/subpages/privacy.html">integritetspolicy</a>.</p>
+                <div id="withdrawal-captcha"></div>
+                <button id="withdrawal-submit" class="button primary" type="submit" disabled>Skicka begäran</button>
+            </form>
+            <noscript><p>Formuläret kräver JavaScript. Kontakta oss via e-post i stället.</p></noscript>
+        </div>
+    </section>
+</main>
+<div data-include="footer"></div>
+</body>
+</html>

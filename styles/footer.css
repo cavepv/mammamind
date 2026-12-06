@@ -111,7 +111,7 @@ footer.footer-grid > * {
 @media (min-width: 768px) {
   footer.footer-grid {
    display: grid;
-   grid-template-columns: 1fr auto auto auto auto auto 1fr;
+   grid-template-columns: 1fr auto auto auto auto auto auto 1fr;
    grid-template-rows: auto auto;
 
    column-gap: clamp(1rem, 3vw, var(--space-xl));
@@ -124,7 +124,8 @@ footer.footer-grid > * {
   .footer-privacy { grid-column: 3; }
   .footer-terms   { grid-column: 4; }
   .footer-purchase-terms { grid-column: 5; }
-  .footer-social  { grid-column: 6; }
+  .footer-withdrawal { grid-column: 6; }
+  .footer-social  { grid-column: 7; }
 
   .footer-copy {
     grid-column: 1 / -1;
