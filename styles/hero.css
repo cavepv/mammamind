@@ -376,7 +376,7 @@
 @media (max-width: 650px) {
   .gift-banner {
     --bow-x: 1.75rem;
-    --bow-w: 52px;
+    --bow-w: 42px;
     flex-direction: column;
     gap: 0.3rem;
     padding: 0.6rem 3.5rem;
@@ -390,5 +390,6 @@
 
   .gift-banner a {
     font-size: 1.02rem;
+    white-space: normal;
   }
 }
