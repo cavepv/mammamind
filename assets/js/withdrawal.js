@@ -40,6 +40,10 @@ withdrawalForm.addEventListener('submit', async event => {
       }),
       signal: AbortSignal.timeout(25000),
     });
+    if (response.status === 429) {
+      withdrawalStatus.textContent = 'Vi kan inte ta emot fler försök just nu. Vänta en stund eller kontakta oss via e-post.';
+      return;
+    }
     if (!response.ok || (await response.json()).accepted !== true) throw new Error('Submission was not accepted');
     withdrawalForm.reset();
     withdrawalStatus.textContent = 'Din begäran har skickats till vår e-posttjänst. Om du inte får svar, kontakta info@mammamind.se.';
@@ -62,6 +66,7 @@ if (siteKey && !['1x00000000000000000000AA', '2x00000000000000000000AB', '1x0000
     widgetId = window.turnstile.render('#withdrawal-captcha', {
       sitekey: siteKey,
       action: 'withdrawal',
+      language: 'sv',
       callback: token => {
         captchaToken = token;
         if (!submitting) withdrawalButton.disabled = false;

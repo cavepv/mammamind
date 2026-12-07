@@ -83,6 +83,10 @@
                 <li>Presentkortets unika kod.</li>
                 <li>Presentkortets värde, giltighetstid och kvarvarande saldo.</li>
             </ul>
+
+            <h3>Ångerformuläret</h3>
+            <p>Du anger namn, e-postadress, produkt, eventuellt ordernummer och meddelande. Uppgifterna skickas till oss via e-posttjänsten Resend och sparas som korrespondens så länge de behövs för att hantera din begäran.</p>
+            <p>För att begränsa automatiserade försök behandlas IP-adressen i pseudonymiserad form tillsammans med tidpunkten för formulärförsök. Dessa uppgifter lagras i Supabase och används endast för att begränsa antalet försök. Våra leverantörer kan dessutom logga tekniska uppgifter, såsom IP-adress, enligt sina egna villkor.</p>
             <p>Vi behandlar endast uppgifter som behövs för respektive ändamål.</p>
 
             <h2>3. Varför behandlar vi personuppgifter?</h2>
@@ -99,9 +103,11 @@
                     <tr><td>Uppfylla bokföringskrav</td><td>Rättslig förpliktelse</td></tr>
                     <tr><td>Hantera kursintresseanmälningar</td><td>Samtycke</td></tr>
                     <tr><td>Skicka marknadsföring</td><td>Samtycke</td></tr>
+                    <tr><td>Hantera ångerbegäran</td><td>Fullgöra avtal och rättslig förpliktelse</td></tr>
+                    <tr><td>Skydda ångerformuläret mot automatiserade försök</td><td>Berättigat intresse</td></tr>
                 </tbody>
             </table>
-            <p>Vi använder inte dina uppgifter för marknadsföring, nyhetsbrev eller andra ändamål du inte har gett samtycke till.</p>
+            <p>Vi använder inte dina uppgifter för marknadsföring eller nyhetsbrev utan ditt samtycke.</p>
 
             <h2>4. Betalning via Stripe</h2>
             <p>Betalningar i webbutiken hanteras av Stripe.</p>
@@ -134,6 +140,7 @@
                 <li>Order- och bokföringsunderlag sparas enligt gällande bokföringsregler.</li>
                 <li>Kunduppgifter sparas så länge det behövs för att hantera beställningar och kundärenden.</li>
                 <li>Uppgifter om presentkort sparas så länge det behövs för att administrera giltighet och användning.</li>
+                <li>Pseudonymiserade IP-uppgifter och tidpunkter för ångerformuläret rensas automatiskt när de är äldre än tio minuter.</li>
                 <li>Uppgifter från intresseanmälningar raderas senast några månader efter senaste kontakt kring kursen.</li>
             </ul>
             <p>När uppgifterna inte längre behövs raderas eller anonymiseras de.</p>
