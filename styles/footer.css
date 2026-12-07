@@ -83,6 +83,10 @@ footer.footer-grid > * {
   justify-self: center;
 }
 
+.footer-purchase-terms {
+  grid-row: 1;
+}
+
 .footer-social {
   grid-column: 4;
   grid-row: 1;
@@ -107,10 +111,10 @@ footer.footer-grid > * {
 @media (min-width: 768px) {
   footer.footer-grid {
    display: grid;
-   grid-template-columns: 1fr auto auto auto auto 1fr;
+   grid-template-columns: 1fr auto auto auto auto auto auto 1fr;
    grid-template-rows: auto auto;
 
-   column-gap: var(--space-xl);
+   column-gap: clamp(1rem, 3vw, var(--space-xl));
    row-gap: var(--space-md);
 
    align-items: center;
@@ -119,7 +123,9 @@ footer.footer-grid > * {
   .footer-email   { grid-column: 2; }
   .footer-privacy { grid-column: 3; }
   .footer-terms   { grid-column: 4; }
-  .footer-social  { grid-column: 5; }
+  .footer-purchase-terms { grid-column: 5; }
+  .footer-withdrawal { grid-column: 6; }
+  .footer-social  { grid-column: 7; }
 
   .footer-copy {
     grid-column: 1 / -1;

@@ -251,11 +251,85 @@ section:has(> .after-hours-event) {
   }
 }
 
-/* Community journal cards: blend into the page background instead of the
-   default .card white panel/border used elsewhere. */
-.community-cards .card {
+/* Community and gift cards blend into their section background. */
+.community-cards .card,
+.gift-grid .card {
   background: none;
   border: 1px solid rgba(166, 95, 70, 0.35);
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.gift-card {
+  text-align: left;
+}
+
+.gift-card h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.gift-card-image {
+  width: 80%;
+  max-width: 256px;
+  height: auto;
+  margin: 0 auto var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .gift-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gift-card-content {
+    min-height: var(--gift-content-height, 0px);
+  }
+
+  .gift-card h2 {
+    min-height: 2.6em;
+  }
+
+  .gift-card-image {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+.gift-card .gift-price {
+  font: 400 1.25rem Georgia, "Times New Roman", serif;
+  color: var(--accent-text);
+}
+
+.gift-card .button {
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+
+.gift-card .button[aria-disabled="true"] {
+  background: var(--bg-soft);
+  color: var(--text-main);
+  cursor: not-allowed;
+}
+
+.privacy-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-bottom: var(--space-md);
+}
+
+.privacy-table th,
+.privacy-table td {
+  padding: var(--space-xs);
+  border-bottom: 1px solid rgba(166, 95, 70, 0.35);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
 }
 
 /* Business (för företag) service cards: descriptive copy + a read-more
