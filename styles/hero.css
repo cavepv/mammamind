@@ -393,27 +393,8 @@
   .hero-line:nth-child(3) { animation-delay: 8s; }
 }
 
-.hero-video.is-paused .hero-line { animation: none; }
-
-.hero-video.is-paused .hero-line:first-child { opacity: 1; }
-
 @media (prefers-reduced-motion: reduce) {
   .hero-line:first-child { opacity: 1; }
-  .hero-video-toggle { display: none; }
-}
-
-.hero-video-toggle {
-  position: absolute;
-  top: .75rem;
-  right: .75rem;
-  z-index: 1;
-  padding: .35rem .8rem;
-  border: 1px solid rgba(255, 250, 245, .6);
-  border-radius: 999px;
-  background: rgba(58, 47, 43, .5);
-  color: #fffaf5;
-  font-size: .75rem;
-  cursor: pointer;
 }
 
 .hero-video .hero-layout {
