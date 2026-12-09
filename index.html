@@ -35,6 +35,9 @@
   <link rel="stylesheet" href="/styles/footer.css" />
   <script src="/assets/js/includes.js" defer></script>
   <script src="/assets/js/reveal.js" defer></script>
+  <!-- PROTOTYPE: remove both lines when a variant wins -->
+  <link rel="stylesheet" href="/styles/hero-video-prototype.css" />
+  <script src="/assets/js/hero-video-prototype.js" defer></script>
 </head>
 
 <body class="home">
@@ -49,8 +52,15 @@
 
 <section class="hero">
   <div class="container hero-layout">
+    <!-- PROTOTYPE: hero video variants, see assets/js/hero-video-prototype.js -->
+    <div class="hero-video-media" aria-hidden="true">
+      <video muted loop playsinline preload="none" tabindex="-1">
+        <source src="/assets/videos/mammamind_2026.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button class="hero-video-toggle" type="button" aria-pressed="false">Pausa</button>
     <div class="hero-text">
-      <h1>Find your <span class="accent-word">strength</span><br>Find your <span class="accent-word">calm</span><br>Find your <span class="accent-word">village</span></h1>
+      <h1><span class="hero-line">Find your <span class="accent-word">strength</span></span><br><span class="hero-line">Find your <span class="accent-word">calm</span></span><br><span class="hero-line">Find your <span class="accent-word">village</span></span></h1>
       <p class="lead">
         En trygg plats för mammor att bygga upp kroppen, hitta återhämtning och känna gemenskap.
       </p>

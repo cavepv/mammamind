@@ -1,0 +1,113 @@
+/* PROTOTYPE, throwaway. Hero video variants for index.html, keyed by body[data-hero-variant]. */
+
+.hero-video-media { display: none; }
+.hero-video-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* A: full-bleed background video, text on top (after-hours pattern) */
+[data-hero-variant="A"] .hero {
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem) 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--brown);
+}
+[data-hero-variant="A"] .hero::before {
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(29, 25, 24, .2), rgba(35, 29, 24, .6));
+}
+[data-hero-variant="A"] .hero::after { display: none; }
+[data-hero-variant="A"] .hero-layout { position: static; }
+[data-hero-variant="A"] .hero-video-media { display: block; position: absolute; inset: 0; z-index: -1; }
+[data-hero-variant="A"] .hero-text,
+[data-hero-variant="A"] .hero-text .lead { position: relative; z-index: 2; color: #fffaf5; }
+[data-hero-variant="A"] .hero-text .accent-word { color: inherit; font-style: italic; }
+
+/* B: split, text left, framed video right */
+[data-hero-variant="B"] .hero-video-media {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md, 16px);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(58, 47, 43, .18);
+}
+@media (min-width: 900px) {
+  [data-hero-variant="B"] .hero-layout { grid-template-columns: 1.1fr .9fr; align-items: center; max-width: 1100px; }
+  [data-hero-variant="B"] .hero-video-media { order: 2; }
+  [data-hero-variant="B"] .hero-text { align-items: flex-start; text-align: left; }
+  [data-hero-variant="B"] .hero-text h1,
+  [data-hero-variant="B"] .hero-text .lead { text-align: left; }
+}
+
+/* C: video-first cinematic band, shaded (old after-hours filter, bc3a14e), title lines cycle over it */
+[data-hero-variant="C"] .hero { padding-top: var(--space-lg); }
+[data-hero-variant="C"] .hero-layout { max-width: none; padding: 0; }
+[data-hero-variant="C"] .hero-video-media { display: block; position: relative; aspect-ratio: 16 / 9; max-height: 70svh; width: 100%; background: var(--brown); }
+[data-hero-variant="C"] .hero-video-media video { filter: sepia(.18) saturate(.55) brightness(.55); }
+[data-hero-variant="C"] .hero-video-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(75, 59, 52, .25), rgba(58, 47, 43, .4));
+}
+[data-hero-variant="C"] .hero-text { position: static; padding: 0 1.375rem; }
+/* h1 overlays the video box: same height as .hero-video-media (16:9, capped at 70svh) */
+[data-hero-variant="C"] .hero-text h1 {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70svh;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #fffaf5;
+}
+[data-hero-variant="C"] .hero-text h1 br { display: none; }
+[data-hero-variant="C"] .hero-line { grid-area: 1 / 1; padding: 0 1rem; opacity: 0; }
+[data-hero-variant="C"] .hero-line .accent-word { font-style: italic; }
+/* per line: 1s fade in, 2s hold, 1s fade out = 4s; 3 lines = 12s loop */
+@keyframes hero-line-cycle {
+  0% { opacity: 0; }
+  8.33%, 25% { opacity: 1; }
+  33.33%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-variant="C"] .hero-line { animation: hero-line-cycle 12s ease-in-out infinite; }
+  [data-hero-variant="C"] .hero-line:nth-of-type(2) { animation-delay: 4s; }
+  [data-hero-variant="C"] .hero-line:nth-of-type(3) { animation-delay: 8s; }
+}
+/* reduced motion: show only the first line, static */
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-variant="C"] .hero-line:first-of-type { opacity: 1; }
+}
+/* pause toggle (WCAG 2.2.2): stops video + cycling, leaves first line visible */
+.hero-video-toggle { display: none; }
+[data-hero-variant="C"] .hero-video-toggle {
+  display: block;
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 3;
+  padding: .35rem .8rem;
+  border: 1px solid rgba(255, 250, 245, .6);
+  border-radius: 999px;
+  background: rgba(58, 47, 43, .5);
+  color: #fffaf5;
+  font-size: .75rem;
+  cursor: pointer;
+}
+[data-hero-variant="C"].hero-paused .hero-line { animation: none; }
+[data-hero-variant="C"].hero-paused .hero-line:first-of-type { opacity: 1; }
+
+/* Switcher bar (not part of the design) */
+.proto-switcher {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1000;
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: #111; color: #fff; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  font: 600 13px/1 system-ui, sans-serif;
+}
+.proto-switcher button {
+  border: 0; background: #333; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+}
+.proto-switcher span { min-width: 170px; text-align: center; }
