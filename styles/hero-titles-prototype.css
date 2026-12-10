@@ -6,7 +6,7 @@ body[data-hero-variant] .hero-video h1 { display: block; }
 
 /* A: all three stacked, centred over the video */
 @media (max-width: 600px) {
-  [data-hero-variant="A"] .hero-video-media { aspect-ratio: 4 / 5; }
+  [data-hero-variant="A"] .hero-video-media { aspect-ratio: 1 / 1; }
   [data-hero-variant="A"] .hero-video h1 { font-size: clamp(1.6rem, 7.5vw, 2.6rem); }
 }
 
