@@ -492,10 +492,6 @@ section {
 }
 
 /* FAQ + Contact */
-.faq-contact {
-  background: var(--cream);
-}
-
 .faq-contact h2 {
   text-align: center;
 }
