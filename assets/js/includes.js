@@ -27,7 +27,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('click', e => {
     const toggle = e.target.closest('.menu-toggle');
-    if (!toggle) return;
+    if (!toggle) {
+      const openNav = document.querySelector('.site-nav.is-open');
+      if (!openNav || openNav.contains(e.target)) return;
+      openNav.classList.remove('is-open');
+      const openToggle = document.querySelector('.menu-toggle[aria-expanded="true"]');
+      if (openToggle) setMenuOpen(openToggle, false);
+      return;
+    }
     const nav = document.getElementById(toggle.getAttribute('aria-controls'));
     if (!nav) return;
     setMenuOpen(toggle, nav.classList.toggle('is-open'));
