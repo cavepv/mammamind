@@ -105,11 +105,11 @@ async function main() {
     vm.runInNewContext(fs.readFileSync('assets/js/giftbox-status.js', 'utf8'), context);
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(button.textContent, 'Köp presentkorg');
-    assert.equal(button.attrs.href, link.url);
+    assert.equal(button.attrs.href, `${link.url}?locale=sv`);
     assert.match(giftboxPrice.textContent, /1\s*500/);
     assert.match(giftcardPrice.textContent, /1\s*999/);
     assert.equal(giftcardButton.textContent, 'Köp presentkort');
-    assert.equal(giftcardButton.attrs.href, giftcard.url);
+    assert.equal(giftcardButton.attrs.href, `${giftcard.url}?locale=sv`);
 
     const originalClientFetch = context.fetch;
     const pending = [];
@@ -117,8 +117,8 @@ async function main() {
       pending.push(() => resolve(Response.json(String(url).includes('product=giftcard') ? giftcardResult : result)));
     });
     const refreshing = interval();
-    assert.equal(button.attrs.href, link.url, 'Giftbox remains clickable during refresh');
-    assert.equal(giftcardButton.attrs.href, giftcard.url, 'Giftcard remains clickable during refresh');
+    assert.equal(button.attrs.href, `${link.url}?locale=sv`, 'Giftbox remains clickable during refresh');
+    assert.equal(giftcardButton.attrs.href, `${giftcard.url}?locale=sv`, 'Giftcard remains clickable during refresh');
     pending.forEach(resolve => resolve());
     await refreshing;
     context.fetch = originalClientFetch;
@@ -128,14 +128,14 @@ async function main() {
     assert.equal(giftcardButton.attrs.href, undefined);
     assert.equal(giftcardButton.attrs['aria-disabled'], 'true');
     assert.match(giftcardStatus.textContent, /inte tillgängligt/);
-    assert.equal(button.attrs.href, link.url, 'Inactive giftcard must not disable giftbox');
+    assert.equal(button.attrs.href, `${link.url}?locale=sv`, 'Inactive giftcard must not disable giftbox');
     let giftcardPrevented = false;
     giftcardButton.click({ preventDefault() { giftcardPrevented = true; } });
     assert.ok(giftcardPrevented);
 
     giftcardResult = { available: true, price: 199900 };
     await interval();
-    assert.equal(giftcardButton.attrs.href, giftcard.url);
+    assert.equal(giftcardButton.attrs.href, `${giftcard.url}?locale=sv`);
 
     result = { available: false, price: 150000 };
     await interval();

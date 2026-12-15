@@ -33,7 +33,7 @@ async function checkGiftboxAvailability() {
     const result = await fetchProduct();
     giftboxPrice.textContent = formatPrice(result.price);
     if (result.available) {
-      giftboxButton.setAttribute('href', 'https://buy.stripe.com/aFa7sK6ih6Rrfojg4z1kA02');
+      giftboxButton.setAttribute('href', 'https://buy.stripe.com/aFa7sK6ih6Rrfojg4z1kA02?locale=sv');
       giftboxButton.removeAttribute('aria-disabled');
       giftboxButton.textContent = 'Köp presentkorg';
       giftboxStatus.textContent = '';
@@ -63,7 +63,7 @@ async function checkGiftcardPrice() {
     const result = await fetchProduct('giftcard');
     giftcardPrice.textContent = formatPrice(result.price);
     if (result.available) {
-      giftcardButton.setAttribute('href', 'https://buy.stripe.com/5kQeVc0XXdfP0tpf0v1kA00');
+      giftcardButton.setAttribute('href', 'https://buy.stripe.com/5kQeVc0XXdfP0tpf0v1kA00?locale=sv');
       giftcardButton.removeAttribute('aria-disabled');
       giftcardButton.textContent = 'Köp presentkort';
       giftcardStatus.textContent = '';

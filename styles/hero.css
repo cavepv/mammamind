@@ -322,7 +322,7 @@
 }
 /* Home hero: shaded video band with the three title lines stacked over it */
 .hero-video {
-  padding-top: var(--space-lg);
+  padding-top: 0;
 }
 
 .hero-video-media {
@@ -442,6 +442,7 @@
   transform: translateY(-22%) rotate(10deg);
   border-radius: 0;
   filter: drop-shadow(0 3px 4px #0006);
+  pointer-events: none;
 }
 
 .gift-banner-eyebrow {
@@ -456,6 +457,15 @@
   font-size: 1.1rem;
   text-underline-offset: 0.25em;
   white-space: nowrap;
+}
+
+.retreat-banner {
+  display: block;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--cream);
+  color: var(--accent-text);
+  text-align: center;
+  text-underline-offset: 0.25em;
 }
 
 @media (max-width: 650px) {

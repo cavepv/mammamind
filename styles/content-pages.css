@@ -251,11 +251,23 @@ section:has(> .after-hours-event) {
   }
 }
 
-/* Community and gift cards blend into their section background. */
+/* Community, gift, and retreat cards blend into their section background. */
 .community-cards .card,
-.gift-grid .card {
+.gift-grid .card,
+.winter-retreat-cards .card {
   background: none;
   border: 1px solid rgba(166, 95, 70, 0.35);
+}
+
+.winter-retreat-booking {
+  scroll-margin-top: 90px;
+}
+
+.winter-retreat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
 }
 
 .gift-grid {
