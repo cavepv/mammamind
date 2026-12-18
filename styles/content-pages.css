@@ -132,6 +132,10 @@
   border-bottom: 1px solid rgba(75, 59, 52, 0.18);
 }
 
+.info-row strong {
+  text-align: right;
+}
+
 .after-hours-video-hero {
   position: relative;
   isolation: isolate;
@@ -268,6 +272,39 @@ section:has(> .after-hours-event) {
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: var(--space-md);
   margin-top: var(--space-lg);
+}
+
+.winter-retreat-cards .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.winter-retreat-cards .card h3,
+.winter-retreat-cards .card p {
+  margin: 0;
+}
+
+.winter-retreat-cards .card .button {
+  margin-top: auto;
+}
+
+.winter-retreat-savings {
+  text-align: center;
+}
+
+@media (min-width: 584px) {
+  .winter-retreat-cards .card {
+    position: relative;
+    padding-bottom: calc(var(--space-sm) + var(--space-sm) + 1lh);
+  }
+
+  .winter-retreat-savings {
+    position: absolute;
+    right: 0;
+    bottom: var(--space-sm);
+    left: 0;
+  }
 }
 
 .gift-grid {
