@@ -290,13 +290,20 @@ section:has(> .after-hours-event) {
 }
 
 .winter-retreat-savings {
-  margin: 0;
+  text-align: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 584px) {
+  .winter-retreat-cards .card {
+    position: relative;
+    padding-bottom: calc(var(--space-sm) + var(--space-sm) + 1lh);
+  }
+
   .winter-retreat-savings {
-    grid-column: 2;
-    grid-row: 2;
+    position: absolute;
+    right: 0;
+    bottom: var(--space-sm);
+    left: 0;
   }
 }
 
