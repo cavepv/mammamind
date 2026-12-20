@@ -1,92 +1,98 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-            http-equiv="Content-Security-Policy"
-            content="
-                default-src 'self';
-                img-src 'self' https: data:;
-                style-src 'self' 'unsafe-inline' https://assets.mlcdn.com https://assets.mailerlite.com;
-                script-src 'self' 'unsafe-inline' https://*.mailerlite.com;
-                connect-src 'self' https://*.mailerlite.com;
-                frame-src 'self' https://*.mailerlite.com;
-                form-action 'self' https://*.mailerlite.com;
-                base-uri 'self';
-                object-src 'none';"
-    >
-    <title>MammaMind Community | MammaMind</title>
-    <meta name="description" content="MammaMind Community – hitta styrka, lugn och gemenskap genom graviditeten, mammaledigheten och småbarnsåren.">
-    <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles/general.css">
-    <link rel="stylesheet" href="/styles/hero.css"/>
-    <link rel="stylesheet" href="/styles/buttons.css">
-    <link rel="stylesheet" href="/styles/forms.css">
-    <link rel="stylesheet" href="/styles/logo.css">
-    <link rel="stylesheet" href="/styles/footer.css" />
-    <link rel="stylesheet" href="/styles/content-pages.css" />
-    <script src="/assets/js/includes.js" defer></script>
-    <!-- MailerLite Universal -->
-    <script>
-        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-        .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-        n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-        (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-        ml('account', '2565702');
-    </script>
-    <!-- End MailerLite Universal -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://assets.mlcdn.com https://assets.mailerlite.com; script-src 'self' 'unsafe-inline' https://*.mailerlite.com; connect-src 'self' https://*.mailerlite.com; frame-src 'self' https://*.mailerlite.com; form-action 'self' https://*.mailerlite.com; base-uri 'self'; object-src 'none';">
+<title>MammaMind Community – Kostnadsfritt medlemskap för mammor</title>
+<meta name="description" content="Bli en del av MammaMind Community. Kostnadsfritt medlemskap med MammaMind Journal, digital yoga, meditation, medlemsförmåner och gemenskap för mammor i hela Sverige.">
+<link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/styles/general.css">
+<link rel="stylesheet" href="/styles/hero.css"/>
+<link rel="stylesheet" href="/styles/buttons.css">
+<link rel="stylesheet" href="/styles/forms.css">
+<link rel="stylesheet" href="/styles/logo.css">
+<link rel="stylesheet" href="/styles/footer.css" />
+<link rel="stylesheet" href="/styles/content-pages.css" />
+<style>
+main > section { padding-top: var(--space-sm); }
+.journal-intro .container { padding-bottom: calc(var(--space-sm) / 2); }
+.journal-intro { padding-bottom: calc(var(--space-md) / 2); }
+.journal-intro .quote { margin-bottom: 14px; }
+.journal-contents .container { padding-top: calc(var(--space-sm) / 2); }
+.journal-contents { padding-top: calc(var(--space-sm) / 2); }
+@media (min-width: 768px) {
+    main > section { padding-top: var(--space-lg); }
+    .journal-intro .container { padding-bottom: calc(var(--space-md) / 2); }
+    .journal-intro { padding-bottom: calc(var(--space-xl) / 2); }
+    .journal-contents .container { padding-top: calc(var(--space-md) / 2); }
+    .journal-contents { padding-top: calc(var(--space-lg) / 2); }
+}
+</style>
+<script src="/assets/js/includes.js" defer></script>
+<!-- MailerLite Universal -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+.push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '2565702');
+</script>
+<!-- End MailerLite Universal -->
 </head>
-
 <body>
-
 <div data-include="header"></div>
-
 <main>
-
-    <section class="bg-cream">
-        <div class="container narrow center">
-            <h1>MammaMind Community</h1>
-            <p class="tagline">Find your village</p>
-            <p class="lead">MammaMind är mer än träning. Det är en plats för mammor att hitta styrka, lugn och gemenskap – genom graviditeten, mammaledigheten och småbarnsåren.</p>
-        </div>
-    </section>
-
-    <section class="bg-soft-section">
-        <div class="container narrow center">
-            <h2>MammaMind Journal</h2>
-            <p class="lead">När du går med i vårt community får du varje månad MammaMind Journal – ett kostnadsfritt digitalt månadsbrev skapat för mamman mitt i allt.</p>
-            <p class="quote">En liten stund för dig. Från en mamma till en annan.</p>
-        </div>
-    </section>
-
-    <section class="bg-cream">
-        <div class="container center">
-            <div class="eyebrow">I VARJE NUMMER HITTAR DU</div>
-            <div class="card-grid community-cards">
-                <div class="card"><h3>Månadens reflektion</h3><p>En liten stund att stanna upp och känna efter. Några ord och frågor att bära med dig genom månaden.</p></div>
-                <div class="card"><h3>Månadens mamma</h3><p>En mammas berättelse om moderskapet med hennes egna ord. Om det fina, det svåra och allt däremellan.</p></div>
-                <div class="card"><h3>Månadens ritual</h3><p>Första söndagen i månaden ses vi online kl. 20:00 för en mjuk yoga och meditation - med möjlighet att stanna kvar för lite umgänge efteråt.</p></div>
-                <div class="card"><h3>Månadens smått</h3><p>Tre små, vetenskapligt förankrade fakta om kropp, knopp och natur – sådant som väcker nyfikenhet och hjälper oss förstå oss själva lite bättre.</p></div>
-                <div class="card"><h3>Månadens gott</h3><p>Något enkelt och gott att göra och njuta av – utan långa ingredienslistor eller timmar i köket.</p></div>
-                <div class="card"><h3>Månadens höjdpunkter</h3><p>Promenader, MammaMind Flow, After Hours och andra tillfällen där vi får lämna skärmen och faktiskt mötas.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="bg-soft-section">
-        <div class="container narrow center">
-            <h2>Journalen landar i din inkorg varje månad</h2>
-            <p class="lead">Kostnadsfritt. Ingen prestation. Bara lite rörelse, eftertanke, kunskap och gemenskap att återvända till under månaden.</p>
-            <div class="newsletter-form">
-                <a class="button primary ml-onclick-form" href="javascript:void(0)" aria-haspopup="dialog" onclick="ml('show', 'JBfVG7', true)">BLI EN DEL AV MAMMAMIND COMMUNITY</a>
-            </div>
-        </div>
-    </section>
-
+<section class="bg-cream">
+<div class="container narrow center">
+<h1>MammaMind Community</h1>
+<p class="tagline">För kvinnan bakom mamman.</p>
+<p class="lead center">En gemenskap där vi lyfter, stöttar och stärker varandra genom moderskapets olika faser.</p>
+<p>Här får dina behov, ditt välbefinnande och dina intressen också ta plats.</p>
+<div class="newsletter-form"><a class="button primary ml-onclick-form" href="javascript:void(0)" aria-haspopup="dialog" onclick="ml('show', 'JBfVG7', true)">BLI MEDLEM KOSTNADSFRITT</a></div>
+<p>För mammor i hela Sverige.</p>
+</div>
+</section>
+<section class="bg-soft-section">
+<div class="container center">
+<h2>Som medlem får du</h2>
+<div class="card-grid community-cards">
+<div class="card"><h3>MammaMind Journal</h3><p>Inspiration, reflektion, kunskap och små stunder för dig – direkt i din inkorg varje månad.</p></div>
+<div class="card"><h3>Digital yoga och meditation</h3><p>En kostnadsfri gemensam stund för rörelse och återhämtning varje månad.</p></div>
+<div class="card"><h3>Medlemsförmåner</h3><p>Exklusiva erbjudanden från samarbetspartners som delar våra värderingar och vår vision om mammors välbefinnande.</p></div>
+<div class="card"><h3>Upplevelser och gemenskap</h3><p>Inbjudningar till träffar, aktiviteter och event där du får möjlighet att möta andra mammor.</p></div>
+</div>
+</div>
+</section>
+<section class="bg-cream journal-intro">
+<div class="container narrow center">
+<h2>MammaMind Journal</h2>
+<p class="lead">Som medlem får du varje månad MammaMind Journal – ett kostnadsfritt digitalt månadsbrev skapat för mamman mitt i allt.</p>
+<p class="quote">En liten stund för dig. Från en mamma till en annan.</p>
+</div>
+</section>
+<section class="bg-cream journal-contents">
+<div class="container center">
+<div class="eyebrow">I VARJE NUMMER HITTAR DU</div>
+<div class="card-grid community-cards">
+<div class="card"><h3>Månadens reflektion</h3><p>En liten stund att stanna upp och känna efter. Några ord och frågor att bära med dig genom månaden.</p></div>
+<div class="card"><h3>Månadens mamma</h3><p>En mammas berättelse om moderskapet med hennes egna ord. Om det fina, det svåra och allt däremellan.</p></div>
+<div class="card"><h3>Månadens ritual</h3><p>Första söndagen i månaden ses vi online kl. 20:00 för en mjuk yoga och meditation – med möjlighet att stanna kvar för lite umgänge efteråt.</p></div>
+<div class="card"><h3>Månadens smått</h3><p>Tre små, vetenskapligt förankrade fakta om kropp, knopp och natur – sådant som väcker nyfikenhet och hjälper oss förstå oss själva lite bättre.</p></div>
+<div class="card"><h3>Månadens gott</h3><p>Något enkelt och gott att göra och njuta av – utan långa ingredienslistor eller timmar i köket.</p></div>
+<div class="card"><h3>Månadens höjdpunkter</h3><p>Promenader, MammaMind Flow, After Hours och andra tillfällen där vi får lämna skärmen och faktiskt mötas.</p></div>
+</div>
+</div>
+</section>
+<section class="bg-soft-section">
+<div class="container narrow center">
+<h2>Välkommen in i MammaMinds värld</h2>
+<p class="lead">Oavsett var du bor eller var du befinner dig i moderskapet finns det en plats för dig här. Medlemskapet är helt kostnadsfritt.</p>
+<p>Inga krav på prestation. Bara utrymme för dig, ditt välbefinnande och gemenskap.</p>
+<div class="newsletter-form"><a class="button primary ml-onclick-form" href="javascript:void(0)" aria-haspopup="dialog" onclick="ml('show', 'JBfVG7', true)">BLI MEDLEM KOSTNADSFRITT</a></div>
+</div>
+</section>
 </main>
-
 <div data-include="footer"></div>
-
 </body>
 </html>
