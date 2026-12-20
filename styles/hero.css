@@ -359,7 +359,7 @@
   margin: 0;
   padding: 0 1rem;
   color: #fffaf5;
-  font-size: var(--font-h1);
+  font-size: calc(var(--font-h1) * 1.2);
   line-height: 1.2;
   text-align: center;
 }
@@ -370,7 +370,7 @@
   }
 
   .hero-video h1 {
-    font-size: clamp(1.6rem, 7.5vw, 2.6rem);
+    font-size: calc(clamp(1.6rem, 7.5vw, 2.6rem) * 1.2);
   }
 }
 

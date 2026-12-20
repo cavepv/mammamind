@@ -465,6 +465,12 @@ section {
   }
 }
 
+@media (min-width: 960px) {
+  .how-it-works .activities-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* Checklist */
 .checklist {
   list-style: none;
