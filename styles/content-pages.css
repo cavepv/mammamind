@@ -160,6 +160,18 @@
   object-fit: cover;
 }
 
+.after-hours-video-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(35, 25, 22, 0.45) 0%,
+    rgba(35, 25, 22, 0.52) 50%,
+    rgba(35, 25, 22, 0.45) 100%
+  );
+}
+
 .after-hours-video-hero .tagline,
 .after-hours-video-hero .lead,
 .after-hours-video-hero .after-hours-kicker,
@@ -169,6 +181,11 @@
 
 .after-hours-video-hero .after-hours-invite {
   border-top-color: rgba(255, 250, 245, .45);
+}
+
+.after-hours-video-hero .after-hours-hero-spacer {
+  height: 48px;
+  margin: 28px auto 0;
 }
 
 .after-hours-invite {
