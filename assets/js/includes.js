@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggle = e.target.closest('.menu-toggle');
     if (!toggle) {
       const openNav = document.querySelector('.site-nav.is-open');
-      if (!openNav || openNav.contains(e.target)) return;
+      if (!openNav || (openNav.contains(e.target) && !e.target.closest('a'))) return;
       openNav.classList.remove('is-open');
       const openToggle = document.querySelector('.menu-toggle[aria-expanded="true"]');
       if (openToggle) setMenuOpen(openToggle, false);

@@ -147,6 +147,16 @@
   color: #fffaf5;
 }
 
+@media (min-width: 701px) {
+  .after-hours-video-hero--tall {
+    min-height: min(74svh, 760px);
+  }
+
+  .after-hours-video-hero--tall .lead {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+  }
+}
+
 .after-hours-video-media {
   position: absolute;
   inset: 0;

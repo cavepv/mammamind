@@ -6,21 +6,39 @@
            class="site-logo">
       <span class="site-logo-word">MAMMAMIND</span>
     </a>
-    <button class="menu-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="site-nav">
+    <button class="menu-toggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="site-nav">
+      <span>MENY</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 6h18M3 12h18M3 18h18"/>
       </svg>
     </button>
-    <nav id="site-nav" class="site-nav">
-      <a href="/index.html">HEM</a>
-      <a href="/index.html#contact">KONTAKT</a>
-      <a href="/subpages/om-tara.html">OM MAMMAMIND</a>
-      <a href="/courses/mammamind-flow.html">MAMMAMIND FLOW</a>
-      <a href="/subpages/walks.html">MAMMAMIND WALKS</a>
-      <a href="/subpages/community.html">MAMMAMIND COMMUNITY</a>
-      <a href="/subpages/mammamind-winter-retreat-bokning.html">MAMMAMIND WINTER RETREAT</a>
-      <a href="/subpages/mammamind-gifts.html">PRESENT &amp; PRESENTKORT</a>
-      <a href="/subpages/foretag.html">ANDRUM | FÖR FÖRETAG</a>
-    </nav>
   </div>
+  <nav id="site-nav" class="site-nav" aria-label="Huvudmeny">
+    <div class="site-nav-inner">
+      <p class="site-nav-heading">Utforska MammaMind</p>
+      <div class="site-nav-groups">
+        <div class="site-nav-group">
+          <h2>Rörelse</h2>
+          <a href="/courses/mammamind-flow.html">MammaMind Flow</a>
+          <a href="/subpages/walks.html">MammaMind Walks</a>
+        </div>
+        <div class="site-nav-group">
+          <h2>Återhämtning</h2>
+          <a href="/subpages/mammamind-winter-retreat-bokning.html">Winter Retreat</a>
+          <a href="/subpages/foretag.html">Andrum för företag</a>
+        </div>
+        <div class="site-nav-group">
+          <h2>Gemenskap</h2>
+          <a href="/subpages/community.html">MammaMind Community</a>
+          <a href="/subpages/after-hours.html">MammaMind After Hours</a>
+        </div>
+      </div>
+      <div class="site-nav-secondary">
+        <a href="/index.html">Hem</a>
+        <a href="/subpages/om-tara.html">Om MammaMind</a>
+        <a href="/subpages/mammamind-gifts.html">Present &amp; presentkort</a>
+        <a href="/index.html#contact">Kontakt</a>
+      </div>
+    </div>
+  </nav>
 </header>
