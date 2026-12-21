@@ -183,6 +183,14 @@
   border-top-color: rgba(255, 250, 245, .45);
 }
 
+.after-hours-video-hero .after-hours-invite--empty {
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 250, 245, .4);
+  border-radius: 8px;
+  background: rgba(255, 250, 245, .06);
+}
+
 .after-hours-invite {
   max-width: 440px;
   margin: 28px auto 0;
