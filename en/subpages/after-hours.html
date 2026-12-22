@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none';">
+    <title>MammaMind After Hours | MammaMind</title>
+    <meta name="description" content="MammaMind After Hours – an evening for the woman behind motherhood, with connection, creativity and new experiences.">
+    <link rel="canonical" href="https://www.mammamind.se/en/subpages/after-hours.html">
+    <link rel="alternate" hreflang="en" href="https://www.mammamind.se/en/subpages/after-hours.html">
+    <link rel="alternate" hreflang="sv" href="https://www.mammamind.se/subpages/after-hours.html">
+    <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/general.css">
+    <link rel="stylesheet" href="/styles/hero.css">
+    <link rel="stylesheet" href="/styles/buttons.css">
+    <link rel="stylesheet" href="/styles/forms.css">
+    <link rel="stylesheet" href="/styles/logo.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/content-pages.css">
+    <style>.mobile-break{display:none}@media(max-width:650px){.mobile-break{display:inline}}</style>
+    <script src="/assets/js/includes.js" defer></script>
+</head>
+<body>
+<div data-include="header-en"></div>
+<main>
+    <section class="after-hours-video-hero">
+        <div class="after-hours-video-media" aria-hidden="true">
+            <video muted loop playsinline preload="metadata" poster="/assets/videos/after-hours-hero-poster.jpg" tabindex="-1">
+                <source src="/assets/videos/after-hours-hero.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="container narrow center">
+            <h1>MammaMind<br class="mobile-break"> After Hours</h1>
+            <p class="tagline">An evening just for you.</p>
+            <p class="lead" style="text-align: center;">For your interests, your curiosity and your own experiences.</p>
+            <div class="after-hours-hero-spacer" aria-hidden="true"></div>
+        </div>
+    </section>
+    <section class="bg-soft-section">
+        <div class="container narrow center">
+            <h2>An evening for the woman behind motherhood</h2>
+            <p class="lead">Becoming a mother changes so much – everyday life, relationships, your body and sometimes even how you see yourself. In the middle of feeds, bedtimes and everything that needs doing, it can be easy to forget the person behind the role of mum.</p>
+            <p class="quote">MammaMind After Hours is an evening for her. For you.</p>
+        </div>
+    </section>
+    <section class="bg-cream">
+        <div class="container narrow center">
+            <h2>No yoga mats. No pressure.</h2>
+            <p class="lead">Every so often, we leave the yoga mats and strollers at home and get together for a relaxed evening. Sometimes there is something lovely to eat and drink; other times, a creative workshop or a completely new experience. We discover new interests, laugh and get to know one another beyond life with little ones.</p>
+            <p>Every evening is unique, but the sense of connection is always the same.</p>
+        </div>
+    </section>
+    <section class="bg-soft-section">
+        <div class="container narrow center">
+            <h2>Come as you are</h2>
+            <p class="lead">Maybe you're tired after a long day. Maybe you're dressed up for the first time in ages. Maybe you just really want to talk to other adults. There is nothing in particular you need to do.</p>
+            <p class="quote">Because you are a mother. And you are still you.</p>
+        </div>
+    </section>
+    <section class="bg-cream" id="book">
+        <div class="container narrow after-hours-event">
+            <div class="center">
+                <p class="after-hours-kicker">NEXT MAMMAMIND AFTER HOURS</p>
+                <h2>A celebration of the woman behind motherhood</h2>
+            </div>
+            <p>In honour of International Women's Day, join us for a special evening celebrating the woman behind the role of mum. An evening for connection, inspiration, meaningful conversations and space to simply be yourself.</p>
+            <dl class="after-hours-facts">
+                <div><dt>Date</dt><dd>Thursday, 11 March 2027</dd></div>
+                <div><dt>Time</dt><dd>7:00–9:00 pm (provisional)</dd></div>
+                <div><dt>Location</dt><dd>To be announced</dd></div>
+                <div><dt>Price</dt><dd>To be announced</dd></div>
+            </dl>
+            <div class="center">
+                <p>More information is coming soon. Join MammaMind Community for free to hear about upcoming activities and when booking opens. The membership form is currently in Swedish.</p>
+                <a class="button primary" href="/en/subpages/community.html">Join for free</a>
+            </div>
+        </div>
+    </section>
+</main>
+<div data-include="footer-en"></div>
+<script>
+    (() => {
+        const video = document.querySelector(".after-hours-video-media video");
+        const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        video.muted = true;
+        function playVideo() {
+            video.play().catch((error) => {
+                console.error("Background video could not start:", error);
+            });
+        }
+        motion.addEventListener("change", () => { motion.matches ? video.pause() : playVideo(); });
+        if (!motion.matches) playVideo();
+    })();
+</script>
+</body>
+</html>

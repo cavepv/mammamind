@@ -5,6 +5,29 @@ const giftcardStatus = document.getElementById('giftcard-status');
 const giftboxPrice = document.getElementById('giftbox-price');
 const giftcardPrice = document.getElementById('giftcard-price');
 const availabilityUrl = 'https://mkpqkcrvtlwobbevwcrg.supabase.co/functions/v1/giftbox-status';
+const isEnglish = document.documentElement.lang === 'en';
+const checkoutLocale = isEnglish ? 'en' : 'sv';
+const copy = isEnglish ? {
+  unavailablePrice: 'Price shown at checkout',
+  buyGiftbox: 'Buy gift box',
+  soldOut: 'Sold out',
+  giftboxesSoldOut: 'All six gift boxes are sold out.',
+  temporaryUnavailable: 'Temporarily unavailable',
+  availabilityError: 'Could not check availability. We will try again automatically. Contact info@mammamind.se if the problem persists.',
+  buyGiftcard: 'Buy gift card',
+  giftcardUnavailable: 'Unavailable',
+  giftcardUnavailableMessage: 'The gift card is not available to buy right now.',
+} : {
+  unavailablePrice: 'Pris visas i kassan',
+  buyGiftbox: 'Köp presentkorg',
+  soldOut: 'Slutsålt',
+  giftboxesSoldOut: 'Alla sex presentkorgar är slutsålda.',
+  temporaryUnavailable: 'Köp tillfälligt otillgängligt',
+  availabilityError: 'Kunde inte kontrollera tillgängligheten. Vi försöker igen automatiskt. Kontakta info@mammamind.se om problemet kvarstår.',
+  buyGiftcard: 'Köp presentkort',
+  giftcardUnavailable: 'Inte tillgängligt',
+  giftcardUnavailableMessage: 'Presentkortet är inte tillgängligt för köp just nu.',
+};
 let giftboxCheckPending = false;
 let giftcardCheckPending = false;
 
@@ -22,7 +45,7 @@ async function fetchProduct(product) {
 }
 
 function formatPrice(price) {
-  return new Intl.NumberFormat('sv-SE', { style: 'currency', currency: 'SEK' }).format(price / 100);
+  return new Intl.NumberFormat(isEnglish ? 'en-SE' : 'sv-SE', { style: 'currency', currency: 'SEK' }).format(price / 100);
 }
 
 async function checkGiftboxAvailability() {
@@ -33,23 +56,23 @@ async function checkGiftboxAvailability() {
     const result = await fetchProduct();
     giftboxPrice.textContent = formatPrice(result.price);
     if (result.available) {
-      giftboxButton.setAttribute('href', 'https://buy.stripe.com/aFa7sK6ih6Rrfojg4z1kA02?locale=sv');
+      giftboxButton.setAttribute('href', `https://buy.stripe.com/aFa7sK6ih6Rrfojg4z1kA02?locale=${checkoutLocale}`);
       giftboxButton.removeAttribute('aria-disabled');
-      giftboxButton.textContent = 'Köp presentkorg';
+      giftboxButton.textContent = copy.buyGiftbox;
       giftboxStatus.textContent = '';
     } else {
       giftboxButton.removeAttribute('href');
       giftboxButton.setAttribute('aria-disabled', 'true');
-      giftboxButton.textContent = 'Slutsålt';
-      giftboxStatus.textContent = 'Alla sex presentkorgar är slutsålda.';
+      giftboxButton.textContent = copy.soldOut;
+      giftboxStatus.textContent = copy.giftboxesSoldOut;
     }
   } catch (error) {
     console.error('Giftbox availability check failed:', error);
     giftboxButton.removeAttribute('href');
     giftboxButton.setAttribute('aria-disabled', 'true');
-    giftboxPrice.textContent = 'Pris visas i kassan';
-    giftboxButton.textContent = 'Köp tillfälligt otillgängligt';
-    giftboxStatus.textContent = 'Kunde inte kontrollera tillgängligheten. Vi försöker igen automatiskt. Kontakta info@mammamind.se om problemet kvarstår.';
+    giftboxPrice.textContent = copy.unavailablePrice;
+    giftboxButton.textContent = copy.temporaryUnavailable;
+    giftboxStatus.textContent = copy.availabilityError;
   } finally {
     giftboxCheckPending = false;
   }
@@ -63,23 +86,23 @@ async function checkGiftcardPrice() {
     const result = await fetchProduct('giftcard');
     giftcardPrice.textContent = formatPrice(result.price);
     if (result.available) {
-      giftcardButton.setAttribute('href', 'https://buy.stripe.com/5kQeVc0XXdfP0tpf0v1kA00?locale=sv');
+      giftcardButton.setAttribute('href', `https://buy.stripe.com/5kQeVc0XXdfP0tpf0v1kA00?locale=${checkoutLocale}`);
       giftcardButton.removeAttribute('aria-disabled');
-      giftcardButton.textContent = 'Köp presentkort';
+      giftcardButton.textContent = copy.buyGiftcard;
       giftcardStatus.textContent = '';
     } else {
       giftcardButton.removeAttribute('href');
       giftcardButton.setAttribute('aria-disabled', 'true');
-      giftcardButton.textContent = 'Inte tillgängligt';
-      giftcardStatus.textContent = 'Presentkortet är inte tillgängligt för köp just nu.';
+      giftcardButton.textContent = copy.giftcardUnavailable;
+      giftcardStatus.textContent = copy.giftcardUnavailableMessage;
     }
   } catch (error) {
     console.error('Giftcard availability check failed:', error);
     giftcardButton.removeAttribute('href');
     giftcardButton.setAttribute('aria-disabled', 'true');
-    giftcardPrice.textContent = 'Pris visas i kassan';
-    giftcardButton.textContent = 'Köp tillfälligt otillgängligt';
-    giftcardStatus.textContent = 'Kunde inte kontrollera tillgängligheten. Vi försöker igen automatiskt. Kontakta info@mammamind.se om problemet kvarstår.';
+    giftcardPrice.textContent = copy.unavailablePrice;
+    giftcardButton.textContent = copy.temporaryUnavailable;
+    giftcardStatus.textContent = copy.availabilityError;
   } finally {
     giftcardCheckPending = false;
   }
