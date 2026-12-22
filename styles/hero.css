@@ -216,6 +216,33 @@
   text-decoration: underline;
 }
 
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--accent-text);
+  border-radius: 999px;
+  color: var(--text-main);
+  background: var(--bg-main);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.language-switch:hover,
+.language-switch:focus-visible {
+  color: var(--text-white);
+  background: var(--accent-text);
+}
+
+.language-switch [aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 650px) {
   .menu-toggle span {
     display: none;
