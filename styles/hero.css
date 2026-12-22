@@ -223,40 +223,21 @@
 }
 
 .language-switch {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 58px;
-  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 1px;
   color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-decoration: none;
-}
-
-.language-switch-heart {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.language-switch-heart path {
-  fill: var(--cream);
-  stroke: var(--accent-text);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  transition: fill 0.2s ease;
+  white-space: nowrap;
 }
 
 .language-switch-label {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  gap: 0.3rem;
 }
 
 .language-switch:hover,
@@ -264,9 +245,8 @@
   color: var(--text-main);
 }
 
-.language-switch:hover .language-switch-heart path,
-.language-switch:focus-visible .language-switch-heart path {
-  fill: var(--accent-active);
+.language-switch-divider {
+  color: var(--accent-text);
 }
 
 .language-switch:focus-visible {
