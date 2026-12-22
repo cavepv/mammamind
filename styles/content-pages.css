@@ -489,6 +489,26 @@ section:has(> .after-hours-event) {
   box-shadow: 0 8px 24px rgba(58, 47, 43, 0.12);
 }
 
+.about-intro {
+  padding-bottom: var(--space-sm);
+}
+
+.about-intro > .container {
+  padding-bottom: 0;
+}
+
+.about-photo-copy {
+  padding-top: var(--space-sm);
+}
+
+.about-photo-copy > .container {
+  padding-top: 0;
+}
+
+.about-philosophy .rule::after {
+  content: none;
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -565,6 +585,14 @@ section:has(> .after-hours-event) {
   .after-hours-art img {
     position: static;
     height: auto;
+  }
+
+  .about-intro {
+    padding-bottom: 0;
+  }
+
+  .about-photo-copy {
+    padding-top: var(--space-sm);
   }
 
   .about-grid {
