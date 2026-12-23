@@ -4,8 +4,6 @@
   const video = hero.querySelector("video");
   const toggle = hero.querySelector(".hero-video-toggle");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const playLabel = toggle.dataset.playLabel || "Spela";
-  const pauseLabel = toggle.dataset.pauseLabel || "Pausa";
 
   function sync() {
     if (motion.matches || hero.classList.contains("is-paused")) {
@@ -16,7 +14,7 @@
   }
 
   toggle.addEventListener("click", () => {
-    toggle.textContent = hero.classList.toggle("is-paused") ? playLabel : pauseLabel;
+    toggle.textContent = hero.classList.toggle("is-paused") ? "Spela" : "Pausa";
     sync();
   });
   motion.addEventListener("change", sync);

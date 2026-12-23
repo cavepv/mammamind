@@ -505,10 +505,6 @@ section:has(> .after-hours-event) {
   padding-top: 0;
 }
 
-.about-philosophy .rule::after {
-  content: none;
-}
-
 .about-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -589,10 +585,6 @@ section:has(> .after-hours-event) {
 
   .about-intro {
     padding-bottom: 0;
-  }
-
-  .about-photo-copy {
-    padding-top: var(--space-sm);
   }
 
   .about-grid {

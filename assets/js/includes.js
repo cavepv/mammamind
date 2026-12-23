@@ -14,15 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
           html = html.replaceAll(`{{${key.toUpperCase()}}}`, val);
         });
         el.outerHTML = html;
-
-        if (name === 'header' || name === 'header-en') {
-          const languageSwitch = document.querySelector('[data-language-switch]');
-          const targetLanguage = document.documentElement.lang === 'en' ? 'sv' : 'en';
-          const alternate = document.querySelector(
-            `link[rel="alternate"][hreflang="${targetLanguage}"]`
-          );
-          if (languageSwitch && alternate) languageSwitch.href = new URL(alternate.href).pathname;
-        }
       })
       .catch(err => console.error(err));
   });
@@ -31,10 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // .menu-toggle button) is injected asynchronously via data-include above.
   const setMenuOpen = (toggle, isOpen) => {
     toggle.setAttribute('aria-expanded', String(isOpen));
-    const labels = document.documentElement.lang === 'en'
-      ? { open: 'Open menu', close: 'Close menu' }
-      : { open: 'Öppna meny', close: 'Stäng meny' };
-    toggle.setAttribute('aria-label', isOpen ? labels.close : labels.open);
+    toggle.setAttribute('aria-label', isOpen ? 'Stäng meny' : 'Öppna meny');
   };
 
   document.addEventListener('click', e => {
