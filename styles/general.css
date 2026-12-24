@@ -246,6 +246,7 @@ section {
 
 .quotes-pager {
   display: grid;
+  touch-action: pan-y;
 }
 
 .quotes-slide {
@@ -253,11 +254,34 @@ section {
   grid-column: 1;
   grid-row: 1;
   visibility: hidden;
+  opacity: 0;
+  transform: translateX(0);
+  transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 260ms;
 }
 
 #review-page-1:checked ~ .quotes-slide:nth-of-type(1),
 #review-page-2:checked ~ .quotes-slide:nth-of-type(2) {
   visibility: visible;
+  opacity: 1;
+  transition: opacity 260ms ease, transform 260ms ease, visibility 0s;
+}
+
+#review-page-1:checked ~ .quotes-slide:nth-of-type(2) {
+  transform: translateX(24px);
+}
+
+#review-page-2:checked ~ .quotes-slide:nth-of-type(1) {
+  transform: translateX(-24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quotes-slide {
+    transition: none;
+  }
+
+  .quotes-dots label {
+    transition: none;
+  }
 }
 
 .quotes-dots {
@@ -279,12 +303,12 @@ section {
 
 @media (prefers-reduced-motion: no-preference) {
   .quotes-dots label {
-    animation: dot-pulse 2s ease-in-out infinite;
+    animation: dot-pulse 1.75s ease-in-out infinite;
   }
 
   @keyframes dot-pulse {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 0.7; }
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.15); }
   }
 }
 
